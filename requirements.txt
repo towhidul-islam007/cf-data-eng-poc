@@ -1,0 +1,32 @@
+# Core Data Engineering Tools
+apache-airflow==2.9.2
+dbt-core==1.10.13
+dbt-bigquery==1.10.2
+
+# Google Cloud
+google-cloud-bigquery==3.14.1
+google-cloud-storage==2.14.0
+google-auth
+
+# Data Processing
+pandas==2.1.4
+numpy==1.26.2
+pyarrow==14.0.1
+
+# API & Data Extraction
+requests==2.31.0
+python-dotenv==1.0.0
+
+# Data Validation
+great-expectations==0.18.8
+
+# Utilities
+pyyaml==6.0.1
+sqlalchemy==1.4.51
+psycopg2-binary==2.9.9
+
+# Development
+pytest==7.4.3
+black==23.12.1
+flake8==7.0.0
+

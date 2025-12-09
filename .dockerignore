@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# DBT
+dbt_project/logs/
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/.user.yml
+
+# Data files
+data/
+*.csv
+*.json
+*.parquet
+
+# Airflow
+airflow/logs/
+airflow/plugins/
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+*.md
+!README.md
+
+# Environment
+.env
+.env.local
+google-cloud-credentials.json

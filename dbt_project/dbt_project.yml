@@ -1,0 +1,74 @@
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'weather_analytics'
+version: '1.0.0'
+config-version: 2
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'weather_analytics'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+  - "logs"
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+models:
+  weather_analytics:
+    # Staging models - raw data cleanup and standardization
+    staging:
+      +materialized: view
+      +schema: staging
+      +tags: ["staging"]
+      
+    # Intermediate models - business logic transformations
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+      +tags: ["intermediate"]
+      
+    # Marts - final analytics-ready tables
+    marts:
+      +materialized: table
+      +schema: analytics
+      +tags: ["marts"]
+      core:
+        +materialized: table
+      aggregates:
+        +materialized: table
+
+# Seeds configuration
+seeds:
+  weather_analytics:
+    +schema: seeds
+
+# Snapshot configuration
+snapshots:
+  weather_analytics:
+    +target_schema: snapshots
+    +strategy: timestamp
+    +updated_at: updated_at
+
+# Documentation
+docs-paths: ["docs"]
+
+# On-run-start and on-run-end
+on-run-start:
+  - "{{ log('Starting DBT run for weather_analytics project', info=True) }}"
+
+on-run-end:
+  - "{{ log('DBT run completed successfully', info=True) }}"
+

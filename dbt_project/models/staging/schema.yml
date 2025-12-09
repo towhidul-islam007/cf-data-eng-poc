@@ -1,0 +1,112 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw weather data loaded from Airflow (untransformed landing zone)
+    # database: "{{ env_var('GCP_PROJECT_ID', 'dngroup-di-sandbox-dhaka') }}"
+    schema: "{{ env_var('BQ_RAW_DATASET', 'raw') }}"
+    tables:
+      - name: weather_data
+        description: Raw weather observations from OpenWeatherMap API
+        columns:
+          - name: city_name
+            description: Name of the city
+            tests:
+              - not_null
+          - name: latitude
+            description: Latitude coordinate
+          - name: longitude
+            description: Longitude coordinate
+          - name: temperature
+            description: Current temperature in Celsius
+            tests:
+              - not_null
+          - name: feels_like
+            description: Perceived temperature
+          - name: temp_min
+            description: Minimum temperature
+          - name: temp_max
+            description: Maximum temperature
+          - name: pressure
+            description: Atmospheric pressure in hPa
+          - name: humidity
+            description: Humidity percentage
+            tests:
+              - not_null
+              - dbt_utils.accepted_range:
+                  min_value: 0
+                  max_value: 100
+          - name: visibility
+            description: Visibility in meters
+          - name: wind_speed
+            description: Wind speed in m/s
+          - name: wind_direction
+            description: Wind direction in degrees
+          - name: cloudiness
+            description: Cloudiness percentage
+          - name: weather_main
+            description: Weather condition category
+          - name: weather_description
+            description: Detailed weather description
+          - name: timestamp
+            description: Observation timestamp
+            tests:
+              - not_null
+          - name: extracted_at
+            description: Data extraction timestamp
+            tests:
+              - not_null
+
+models:
+  - name: stg_weather_observations
+    description: Cleaned and standardized weather observations
+    columns:
+      - name: observation_id
+        description: Unique identifier for each observation
+        tests:
+          - unique
+          - not_null
+      - name: city_name
+        description: Standardized city name
+        tests:
+          - not_null
+      - name: latitude
+        description: Latitude coordinate
+      - name: longitude
+        description: Longitude coordinate
+      - name: temperature_celsius
+        description: Temperature in Celsius
+        tests:
+          - not_null
+      - name: temperature_fahrenheit
+        description: Temperature in Fahrenheit
+      - name: feels_like_celsius
+        description: Perceived temperature in Celsius
+      - name: humidity_pct
+        description: Humidity percentage
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 100
+      - name: pressure_hpa
+        description: Atmospheric pressure
+      - name: wind_speed_ms
+        description: Wind speed in meters per second
+      - name: wind_speed_kmh
+        description: Wind speed in kilometers per hour
+      - name: weather_condition
+        description: Weather condition category
+      - name: weather_description
+        description: Detailed weather description
+      - name: observation_timestamp
+        description: When the observation was made
+        tests:
+          - not_null
+      - name: extracted_timestamp
+        description: When the data was extracted
+        tests:
+          - not_null
+      - name: is_current
+        description: Flag for most recent observation per city
+

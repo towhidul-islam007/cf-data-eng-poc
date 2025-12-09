@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: fct_weather_current
+    description: Current weather conditions for each city
+    columns:
+      - name: observation_id
+        description: Unique identifier
+        tests:
+          - unique
+          - not_null
+      - name: city_name
+        description: City name
+        tests:
+          - not_null
+      - name: temperature_celsius
+        description: Current temperature in Celsius
+        tests:
+          - not_null
+      - name: comfort_score
+        description: Overall comfort score (0-100)
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 100
+              
+  - name: fct_weather_history
+    description: Historical weather observations (incremental)
+    columns:
+      - name: observation_id
+        description: Unique identifier
+        tests:
+          - unique
+          - not_null
+      - name: city_name
+        description: City name
+        tests:
+          - not_null
+      - name: observation_timestamp
+        description: When the observation was made
+        tests:
+          - not_null
+          
+  - name: agg_weather_daily
+    description: Daily aggregated weather statistics by city
+    columns:
+      - name: city_name
+        description: City name
+        tests:
+          - not_null
+      - name: observation_date
+        description: Date of observations
+        tests:
+          - not_null
+      - name: observation_count
+        description: Number of observations for the day
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 1"
+              
+  - name: agg_city_summary
+    description: Overall summary statistics for each city
+    columns:
+      - name: city_name
+        description: City name
+        tests:
+          - unique
+          - not_null
+      - name: total_observations
+        description: Total number of observations
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 1"
+
